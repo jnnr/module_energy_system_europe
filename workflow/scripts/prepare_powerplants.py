@@ -43,9 +43,10 @@ def prepare_powerplants(df, techs_land, techs_maritime, map_shapes_to_nodes, ren
     df = df.rename(columns=rename_columns)
     
     # select shape_class that matches for tech
-    matcher = ShapeTechMatcher(shapes, techs_land, techs_maritime)
-    condition = df.apply(lambda row: matcher.shape_matches_tech(row["shape_id"], row["techs"]), axis=1)
-    df = df.loc[condition]
+    if not df.empty:
+        matcher = ShapeTechMatcher(shapes, techs_land, techs_maritime)
+        condition = df.apply(lambda row: matcher.shape_matches_tech(row["shape_id"], row["techs"]), axis=1)
+        df = df.loc[condition]
 
     # map shapes to nodes
     mapping = dict(map_shapes_to_nodes.set_index("shape_id")["nodes"])
