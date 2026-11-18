@@ -7,7 +7,7 @@ import networkx as nx
 import pandas as pd
 from shapely.geometry import LineString
 from shapely.prepared import prep
-#%%
+import numpy as np
 
 K_EDGE_CONNECTION = (
     1  # every component of the graph is connect with at least this amount of edges
@@ -15,12 +15,7 @@ K_EDGE_CONNECTION = (
 
 def construct_nodes(shapes, map_shapes_to_nodes, crs="EPSG:3035"):
     source_crs = shapes.crs
-    df = pd.merge(
-        shapes,
-        map_shapes_to_nodes,
-        on="shape_id"
-    )
-    df = df.loc[df["shape_class"] == "land"]
+    df = get_primary_shapes_of_nodes(shapes, map_shapes_to_nodes)
     df = df[["nodes", "geometry"]]
     df = df.to_crs(crs)
     df["geometry"] = df["geometry"].centroid
@@ -31,9 +26,9 @@ def construct_map_shapes_to_nodes(shapes):
     """Map shape_id to the nodes."""
     map_shapes_to_nodes = shapes.copy()
     def _get_node_id(row):
-        """Get everything after _to_ in the shape_id, if _to_ is present, else return the shape_id."""
-        if "_to_" in row["shape_id"]:
-            return row["shape_id"].split("_to_")[1]
+        """Get nearest_land_shape_id, if it exists and is not null, else return the shape_id."""
+        if "nearest_land_shape_id" in row and not pd.isnull(row["nearest_land_shape_id"]):
+            return row["nearest_land_shape_id"]
         else:
             return row["shape_id"]
     map_shapes_to_nodes["nodes"] = map_shapes_to_nodes.apply(_get_node_id, axis=1)
@@ -41,18 +36,38 @@ def construct_map_shapes_to_nodes(shapes):
     return map_shapes_to_nodes
 
 
+def get_primary_shapes_of_nodes(shapes, map_shapes_to_nodes):
+    """If there are multiple shapes per node, keep the land shape."""
+    primary_shapes = pd.merge(
+        shapes,
+        map_shapes_to_nodes,
+        on="shape_id",
+        how="right"
+    )
+    # if nodes are not unique, keep the land shape
+    primary_shapes = (
+        primary_shapes
+            .sort_values(by=["shape_class"], ascending=True)
+            .drop_duplicates(subset=["nodes"])
+            .sort_index()
+    )
+    return primary_shapes
+
+
 def construct_techs_and_links(
-    shapes, sea_connections
+    shapes, map_shapes_to_nodes, sea_connections
 ):
     """Link all those locations that are neighbours."""
-    _shapes = shapes.to_crs("EPSG:3035").set_index("shape_id").sort_index()
-    graph = _create_graph_with_land_connections(_shapes)
+    unique_shapes = get_primary_shapes_of_nodes(shapes, map_shapes_to_nodes)
+    unique_shapes = unique_shapes.to_crs("EPSG:3035").set_index("shape_id").sort_index()
+
+    graph = _create_graph_with_land_connections(unique_shapes)
     if sea_connections:
         graph.add_edges_from([(loc1, loc2) for loc1, loc2 in sea_connections])
 
     # assert nx.is_connected(graph), "There are electrical islands in the network graph."
     def _get_centroid(id_node):
-        centroid = _shapes.to_crs("EPSG:4326").loc[id_node].geometry.centroid
+        centroid = unique_shapes.to_crs("EPSG:4326").loc[id_node].geometry.centroid
         return centroid.x, centroid.y
 
     geometry = [LineString([_get_centroid(from_node), _get_centroid(to_node)]) for from_node, to_node in graph.edges]
@@ -125,7 +140,8 @@ def main(
     nodes_geo.to_parquet(output_nodes)
 
     links_geo = construct_techs_and_links(
-        shapes=shapes.loc[shapes["shape_class"] == "land"],
+        shapes=shapes,
+        map_shapes_to_nodes=map_shapes_to_nodes,
         sea_connections=[],
     )
     links_geo.to_parquet(output_links_geo)
@@ -141,48 +157,3 @@ if __name__ == "__main__":
         output_links_geo=snakemake.output.links_geo,
         output_map_shapes_to_nodes=snakemake.output.map_shapes_to_nodes,
     )
-
-#%%
-class attributes:
-    def __init__(self, **kwargs):
-        for key, value in kwargs.items():
-            setattr(self, key, value)
-
-class mock_snakemake:
-    input = attributes(
-        shapes = "../../results/module_geo_boundaries/results/ESP_PRT_NUTS2/shapes.parquet"
-
-    )
-    output = attributes(
-        nodes="workflow/tests/data/nodes.parquet",
-        nodes_geo="workflow/tests/data/nodes.geojson",
-        links="workflow/tests/data/links.parquet",
-        links_geo="workflow/tests/data/links.geojson",
-        map_shapes_to_nodes="workflow/tests/data/map_shapes_to_nodes.parquet",
-    )
-# snakemake = mock_snakemake() 
-
-input_shapes=snakemake.input.shapes
-output_nodes=snakemake.output.nodes
-output_nodes_geo=snakemake.output.nodes_geo
-output_links=snakemake.output.links
-output_links_geo=snakemake.output.links_geo
-output_map_shapes_to_nodes=snakemake.output.map_shapes_to_nodes
-
-
-shapes = gpd.read_parquet(input_shapes)
-map_shapes_to_nodes = construct_map_shapes_to_nodes(shapes)
-
-nodes_geo = construct_nodes(
-    shapes=shapes,
-    map_shapes_to_nodes=construct_map_shapes_to_nodes(shapes),
-)
-
-links_geo = construct_techs_and_links(
-    shapes=shapes,
-    sea_connections=[],
-)
-links_geo
-
-#%%
-
