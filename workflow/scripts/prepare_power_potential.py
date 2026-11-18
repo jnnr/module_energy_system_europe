@@ -89,9 +89,10 @@ def main(
     power_potential = get_flow_cap_max(area_potential, power_densities, snakemake.wildcards.tech)
 
     # select shape_class that matches for tech
-    matcher = ShapeTechMatcher(shapes=shapes, techs_land=config["techs_onshore"], techs_maritime=config["techs_offshore"])
-    condition = power_potential.apply(lambda row: matcher.shape_matches_tech(row["shape_id"], row["techs"]), axis=1)
-    power_potential = power_potential.loc[condition]
+    if not power_potential.empty:
+        matcher = ShapeTechMatcher(shapes=shapes, techs_land=config["techs_onshore"], techs_maritime=config["techs_offshore"])
+        condition = power_potential.apply(lambda row: matcher.shape_matches_tech(row["shape_id"], row["techs"]), axis=1)
+        power_potential = power_potential.loc[condition]
 
     # map shapes to nodes
     power_potential = map_values(power_potential, map_shapes_to_nodes, column="shape_id")
