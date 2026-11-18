@@ -27,6 +27,7 @@ rule prepare_powerplants:
         shapes="results/module_geo_boundaries/results/{shape}/shapes.parquet",
     output:
         "results/prepare/{shape}/powerplants/powerplants_{category}.parquet"
+    log: "results/prepare/{shape}/logs/prepare_powerplants_{category}.log"
     script: "../scripts/prepare_powerplants.py"
 
 rule combine_powerplants:
@@ -37,5 +38,6 @@ rule combine_powerplants:
         ),
     output:
         "results/prepare/{shape}/powerplants_combined.parquet"
+    log: "results/prepare/{shape}/logs/combine_powerplants.log"
     script: "../scripts/combine_powerplants.py"
 

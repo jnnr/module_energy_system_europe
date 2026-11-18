@@ -45,6 +45,7 @@ rule prepare_demand_electricity:
         map_shapes_to_nodes="results/module_electricity_grid/{shape}/results/map_shapes_to_nodes.parquet",
     output:
         "results/prepare/{shape}/demand_electricity_MW.parquet"
+    log: "results/prepare/{shape}/logs/prepare_demand_electricity.log"
     run:
         import pandas as pd
         from lib.data_processing import map_index

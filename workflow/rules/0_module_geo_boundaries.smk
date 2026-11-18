@@ -4,12 +4,11 @@ configfile: MODULE_CONFIG_DIR / f"{MODULE_NAME}.yaml"
 
 module module_geo_boundaries:
     snakefile:
-        "../../../module_geo_boundaries/workflow/Snakefile"
-        # github(
-        #     "modelblocks-org/module_geo_boundaries",
-        #     path="workflow/Snakefile",
-        #     tag="v1.0.2",
-        # )
+        github(
+            "modelblocks-org/module_geo_boundaries",
+            path="workflow/Snakefile",
+            tag="e61251f",  # switch to >v1.0.2 after next release
+        )
     config: config[MODULE_NAME]
     pathvars:
         logs="results/module_geo_boundaries/logs",
