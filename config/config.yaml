@@ -29,16 +29,7 @@ model_files:
     schema: techs
     scaling:
       flow_cap_max: power
-  combined_demands/demand_combined_sum_base.parquet:
-    schema: node_time_series
-    scaling: power
-  combined_demands/demand_combined_sum_res_50.parquet:
-    schema: node_time_series
-    scaling: power
-  combined_demands/demand_combined_sum_res_75.parquet:
-    schema: node_time_series
-    scaling: power
-  combined_demands/demand_combined_sum_res_90.parquet:
+  demand_electricity_MW.parquet:
     schema: node_time_series
     scaling: power
   # offshore/wind_offshore/capacityfactors_wind_offshore_3.6MW.parquet:

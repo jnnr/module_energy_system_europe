@@ -39,17 +39,28 @@ rule copy_token_entsoe:
     shell:
         "cp {input} {output}"
 
+
+def map_index(data: pd.Series | pd.DataFrame, mapping: dict, axis=1) -> pd.Series | pd.DataFrame:
+    data_mapped = data.copy()
+    if axis == 1:
+        data_mapped = data_mapped.rename(columns=mapping)
+    elif axis == 0:
+        data_mapped = data_mapped.rename(index=mapping)
+    return data_mapped
+
+
 rule prepare_demand_electricity:
     input:
-        data="results/module_demand_electricity/results/demand_electricity_{shape}_MW.parquet",
-        map_shapes_to_nodes="results/module_electricity_grid/{shape}/results/map_shapes_to_nodes.parquet",
+        data="results/module_demand_electricity/results/{shape}/demand_electricity_MW.parquet",
+        map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
     output:
         "results/prepare/{shape}/demand_electricity_MW.parquet"
     log: "results/prepare/{shape}/logs/prepare_demand_electricity.log"
     run:
         import pandas as pd
-        from lib.data_processing import map_index
         data = pd.read_parquet(input.data)
+        data.index = data.index.tz_convert("UTC").tz_localize(None)  # naive, in UTC
+        data.index.name = "timesteps"
         map_shapes_to_nodes = pd.read_parquet(input.map_shapes_to_nodes)
         map_shapes_to_nodes = dict(map_shapes_to_nodes.set_index("shape_id")["nodes"])
         data = map_index(data, map_shapes_to_nodes, axis=1)
