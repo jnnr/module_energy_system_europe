@@ -34,20 +34,17 @@ def get_param(param, wildcards):
     return config["model_files"][wildcards.model_file].get(param, None)
 
 
-# # TODO: cannot have wildcards in target rule. Set shape here, for now
-SHAPE="EUROPE_S_C1_ADM1"
-SHAPE="ESP_PRT_NUTS2"
-rule prepare_package:
+rule prepare_packages:
     input:
-        expand("results/prepare/{shape}/{model_file}", model_file=model_files, shape=SHAPE),
-        expand("results/prepare/{shape}/scaled/{model_file}", model_file=scaled_files, shape=SHAPE),
-        f"results/prepare/{SHAPE}/validated.txt"
+        expand("results/prepare/{shape}/{model_file}", model_file=model_files, shape=SHAPES),
+        expand("results/prepare/{shape}/scaled/{model_file}", model_file=scaled_files, shape=SHAPES),
+        expand("results/prepare/{shape}/validated.txt", shape=SHAPES)
 
 
-# rule zip_prepared:
-#     input: rules.prepare_package.input
-#     output: "results/prepare/{shape}.zip"
-#     shell:
-#         """
-#         zip -r results/prepare/{wildcards.shape}.zip {input}
-#         """
+rule zip_prepared:
+    input: "results/prepare/{shape}/validated.txt"
+    output: "results/prepare/{shape}.zip"
+    shell:
+        """
+        zip -r results/prepare/{wildcards.shape}.zip results/prepare/{wildcards.shape}
+        """
