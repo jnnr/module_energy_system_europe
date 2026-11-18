@@ -20,6 +20,21 @@ with open(workflow.source_path("internal/settings.yaml"), "r") as f:
     internal = yaml.safe_load(f)
 
 
+# Define shapes
+SHAPES = [
+    "EUROPE_S_C1_ADM1",
+    "EUROPE_NUTS0",
+    # "EUROPE_NUTS2",
+    # "EUROPE_NUTS3",
+    "ESP_PRT_NUTS2",
+    "BGR_NUTS2",
+]
+
+wildcard_constraints:
+    shape="|".join(SHAPES),
+    shapes="|".join(SHAPES)
+
+
 # Add all your includes here.
 # include: "rules/0_grid_builder.smk"
 include: "rules/0_module_area_potentials.smk"
@@ -37,25 +52,13 @@ include: "rules/1_integrate.smk"
 # e.g.: workflow.source_path("scripts/_utils.py")
 
 
-wildcard_constraints:
-    shape="ESP_PRT_NUTS2",
-    shapes="ESP_PRT_NUTS2"
-
-
-SHAPES = [
-    # "EUROPE_S_C1_ADM1",
-    # "EUROPE_NUTS0",
-    # "EUROPE_NUTS2",
-    # "EUROPE_NUTS3",
-    "ESP_PRT_NUTS2",
-    # "BGR_NUTS2",
-]
 rule all:
     default_target: True
     input:
         expand(
-            "results/module_area_potentials/results/{shape}/reference/area_potential_{tech}.tif",
+            "results/module_area_potentials/results/{shape}/{scenario}/area_potential_{tech}.tif",
             tech=["wind_onshore", "wind_offshore", "pv_open_field", "pv_rooftop"],
+            scenario=["reference"],
             shape=SHAPES,
         ),
         expand(
@@ -66,7 +69,7 @@ rule all:
         expand("results/module_euro_building_heat/results/{shapes}/hourly/heat_demand_mwh.parquet", shapes=SHAPES),
         expand("results/module_euro_building_heat/results/{shapes}/hourly/heat_pump_cop_pu.parquet", shapes=SHAPES),
         expand("results/module_euro_building_heat/results/{shapes}/hourly/heat_pump_electricity_demand_mwh.parquet", shapes=SHAPES),
-        "results/module_geo_boundaries/results/NUTS0/shapes.parquet",
+        expand("results/module_geo_boundaries/results/{shapes}/shapes.parquet", shapes=SHAPES),
         expand("results/module_hydropower/results/{shapes}/statistics/generation.parquet", shapes=SHAPES),
         expand("results/module_hydropower/results/{shapes}/disaggregated/inflow_mwh.parquet", shapes=SHAPES),
         expand("results/module_hydropower/results/{shapes}/aggregated/{plant_type}_inflow_pu.parquet", shapes=SHAPES, plant_type=["run_of_river", "reservoir"]),
@@ -75,4 +78,13 @@ rule all:
             shapes=SHAPES,
             adjustment=["adjusted"],
             category=["bioenergy", "fossil", "geothermal", "hydropower", "nuclear", "wind", "solar"]  # "large_solar"
-        )
+        ),
+        expand(
+            [
+                "results/prepare/{shape}/offshore/wind_offshore/capacityfactors_wind_offshore_3.6MW.parquet",
+                "results/prepare/{shape}/onshore/pv_open_field/capacityfactors_pv_open_field_CSi_S.parquet",
+                "results/prepare/{shape}/onshore/pv_rooftop/capacityfactors_pv_rooftop_CSi_S.parquet",
+                "results/prepare/{shape}/onshore/wind_onshore/capacityfactors_wind_onshore_3MW.parquet",
+            ],
+            shape=SHAPES,
+        ),

@@ -20,21 +20,6 @@ module module_area_potentials:
 
 use rule * from module_area_potentials as module_area_potentials_*
 
-rule area_potentials_all:
-    message:
-        "Run the module."
-    input:
-        "results/module_area_potentials/results/NUTS0/reference/area_potential_report.html",
-        "results/module_area_potentials/results/NUTS0/sens/area_potential_report.html",
-
-rule all_area_potentials:
-    message: "Prepare all area potentials data."
-    input:
-        expand(
-            "results/module_area_potentials/results/NUTS0/reference/area_potential_{tech}.tif",
-            tech=["wind_onshore", "wind_offshore", "pv_open_field", "pv_rooftop"]
-        )
-
 rule aggregate_raster_to_poly:
     input:
         raster="results/module_area_potentials/results/{shape}/reference/area_potential_{tech}.tif",

@@ -30,8 +30,6 @@ module module_demand_electricity:
 
 use rule * from module_demand_electricity as module_demand_electricity_*
 
-
-
 rule copy_token_entsoe:
     input:
         ".secrets/entsoe.txt"
@@ -56,10 +54,3 @@ rule prepare_demand_electricity:
         data = map_index(data, map_shapes_to_nodes, axis=1)
         data = data.rename(columns={"shape_id": "nodes"})
         data.to_parquet(output[0])
-
-rule all_demand_electricity:
-    input:
-        expand(
-            "results/module_demand_electricity/results/{shape}/demand_electricity_MW.parquet",
-            shape=["NUTS0", "NUTS2", "NUTS3"],
-        )
