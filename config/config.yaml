@@ -2,6 +2,7 @@
 year_start: 2018
 year_end: 2019
 temporal_resolution: "1h"
+zero_tol: 0.00001 # values smaller than this will be set to zero
 
 
 scaling-factors:
@@ -32,14 +33,14 @@ model_files:
   demand_electricity_MW.parquet:
     schema: node_time_series
     scaling: power
-  # offshore/wind_offshore/capacityfactors_wind_offshore_3.6MW.parquet:
-  #   schema: node_time_series
-  # onshore/wind_onshore/capacityfactors_wind_onshore_3MW.parquet:
-  #   schema: node_time_series
-  # onshore/pv_open_field/capacityfactors_pv_open_field_CSi_S.parquet:
-  #   schema: node_time_series
-  # onshore/pv_rooftop/capacityfactors_pv_rooftop_CSi_S.parquet:
-  #   schema: node_time_series
+  offshore/wind_offshore/capacityfactors_wind_offshore_3.6MW.parquet:
+    schema: node_time_series
+  onshore/wind_onshore/capacityfactors_wind_onshore_3MW.parquet:
+    schema: node_time_series
+  onshore/pv_open_field/capacityfactors_pv_open_field_CSi_S.parquet:
+    schema: node_time_series
+  onshore/pv_rooftop/capacityfactors_pv_rooftop_CSi_S.parquet:
+    schema: node_time_series
 
 
 powerplants:
