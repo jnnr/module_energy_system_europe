@@ -1,18 +1,32 @@
 model_files = list(config["model_files"].keys())
 scaled_files = [key for key, value in config["model_files"].items() if "scaling" in value]
 
+rule prepare_techs:
+    message: "Write the technologies defined in the config to a model file."
+    output: "results/prepare/{shape}/techs.parquet"
+    log: "results/prepare/logs/{shape}/prepare_techs.log"
+    script: "../scripts/prepare_techs.py"
+
+
+def input_validate_schema(wildcards):
+    files_to_validate = [f"results/prepare/{wildcards.shape}/{model_file}" for model_file in model_files]
+    files_to_validate.extend(
+        [
+            f"results/prepare/{wildcards.shape}/scaled/{model_file}" for model_file in scaled_files
+        ]
+    )
+    return files_to_validate
+
+
 rule validate_schema:
     message: "Validate the prepared data against the defined schema."
     # could instead list all module outputs here (rules.module_area_potentials_prepare.output)
     # and define the schema in the rule that produces the file.
     input:
-        files=expand(
-            "results/prepare/{{shape}}/{model_file}",
-            model_file=model_files
-        )
+        files=input_validate_schema
     params:
         base_path="results/prepare/{shape}"
-    log: "results/prepare/{shape}/validate_schema.log"
+    log: "results/prepare/logs/{shape}/validate_schema.log"
     output: "results/prepare/{shape}/validated.txt"
     script: "../scripts/validate_schema.py"
 
@@ -36,8 +50,6 @@ def get_param(param, wildcards):
 
 rule prepare_packages:
     input:
-        expand("results/prepare/{shape}/{model_file}", model_file=model_files, shape=SHAPES),
-        expand("results/prepare/{shape}/scaled/{model_file}", model_file=scaled_files, shape=SHAPES),
         expand("results/prepare/{shape}/validated.txt", shape=SHAPES)
 
 

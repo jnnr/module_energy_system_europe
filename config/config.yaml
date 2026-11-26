@@ -15,19 +15,19 @@ scaling-factors:
 model_files:
   nodes.parquet:
     schema: nodes
-  # techs.parquet:
-  #   schema: techs
+  techs.parquet:
+    schema: techs
   links.parquet:
     schema: links
     scaling:
       distance: distance
       flow_cap_min: power
   powerplants_combined.parquet:
-    schema: techs
+    schema: node_techs
     scaling:
       flow_cap_min: power
   power_potentials_combined.parquet:
-    schema: techs
+    schema: node_techs
     scaling:
       flow_cap_max: power
   demand_electricity_MW.parquet:
@@ -49,13 +49,21 @@ powerplants:
     output_capacity_mw: flow_cap_min
 
 
-techs_onshore:
- - gas_pp
- - wind_onshore
- - pv_open_field
- - pv_rooftop
- - demand_electricity
- - battery_storage
-
-techs_offshore:
-- wind_offshore
+# Technologies included in the model. Written to techs.parquet.
+# shape_class (land / maritime) is workflow-internal: it is used to filter
+# node-level tech data by the shape class and is not part of the model files.
+techs:
+  wind_onshore:
+    shape_class: land
+  wind_offshore:
+    shape_class: maritime
+  pv_open_field:
+    shape_class: land
+  pv_rooftop:
+    shape_class: land
+  gas_pp:
+    shape_class: land
+  battery_storage:
+    shape_class: land
+  demand_electricity:
+    shape_class: land
