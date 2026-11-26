@@ -7,6 +7,10 @@ import pandas as pd
 # from lib.data_processing import map_values, ShapeTechMatcher
 
 
+def techs_by_shape_class(techs: dict, shape_class: str) -> list[str]:
+    return [tech for tech, settings in techs.items() if shape_class in settings["shape_class"]]
+
+
 class ShapeTechMatcher:
     def __init__(self, shapes: gpd.GeoDataFrame, techs_land: list[str], techs_maritime: list[str]):
         self.shapes = shapes
@@ -90,7 +94,7 @@ def main(
 
     # select shape_class that matches for tech
     if not power_potential.empty:
-        matcher = ShapeTechMatcher(shapes=shapes, techs_land=config["techs_onshore"], techs_maritime=config["techs_offshore"])
+        matcher = ShapeTechMatcher(shapes=shapes, techs_land=techs_by_shape_class(config["techs"], "land"), techs_maritime=techs_by_shape_class(config["techs"], "maritime"))
         condition = power_potential.apply(lambda row: matcher.shape_matches_tech(row["shape_id"], row["techs"]), axis=1)
         power_potential = power_potential.loc[condition]
 

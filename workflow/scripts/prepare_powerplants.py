@@ -7,6 +7,10 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+def techs_by_shape_class(techs: dict, shape_class: str) -> list[str]:
+    return [tech for tech, settings in techs.items() if shape_class in settings["shape_class"]]
+
+
 class ShapeTechMatcher:
     def __init__(self, shapes: gpd.GeoDataFrame, techs_land: list[str], techs_maritime: list[str]):
         self.shapes = shapes
@@ -64,8 +68,8 @@ def prepare_powerplants(df, techs_land, techs_maritime, map_shapes_to_nodes, ren
 
 if __name__ == "__main__":
     df = pd.read_parquet(snakemake.input.data)
-    techs_land = snakemake.config["techs_onshore"]
-    techs_maritime = snakemake.config["techs_offshore"]
+    techs_land = techs_by_shape_class(snakemake.config["techs"], "land")
+    techs_maritime = techs_by_shape_class(snakemake.config["techs"], "maritime")
     shapes = gpd.read_parquet(snakemake.input.shapes)
     map_shapes_to_nodes = pd.read_parquet(snakemake.input.map_shapes_to_nodes)
     rename_columns = snakemake.config["powerplants"]["rename_columns"]
