@@ -30,11 +30,6 @@ SHAPES = [
     "BGR_NUTS2",
 ]
 
-wildcard_constraints:
-    shape="|".join(SHAPES),
-    shapes="|".join(SHAPES)
-
-
 # Add all your includes here.
 # include: "rules/0_grid_builder.smk"
 include: "rules/0_module_area_potentials.smk"

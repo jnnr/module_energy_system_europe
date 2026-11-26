@@ -37,6 +37,8 @@ rule apply_scaling:
     params:
         scaling=lambda wildcards: get_param("scaling", wildcards),
         zero_tol=lambda wildcards: get_param("zero_tol", wildcards)
+    wildcard_constraints:
+        shape="|".join(scaled_files)
     output: "results/prepare/{shape}/scaled/{model_file}"
     script: "../scripts/apply_scaling_factors.py"
 
