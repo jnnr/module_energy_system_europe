@@ -3,20 +3,25 @@ import logging
 
 import pandas as pd
 
-from _schemas import Nodes, Techs, Links, NodeTimeSeries, ConsistentModel
+from _schemas import Nodes, Techs, NodeTechs, Links, NodeTimeSeries, ConsistentModel
+
+
+logger = logging.getLogger(__name__)
+
+
+SCHEMAS = {
+    "nodes": Nodes,
+    "techs": Techs,
+    "node_techs": NodeTechs,
+    "links": Links,
+    "node_time_series": NodeTimeSeries,
+}
 
 
 def validate_schema(df, schema):
-    if schema == "Nodes":
-        return Nodes.validate(df)
-    elif schema == "Techs":
-        return Techs.validate(df)
-    elif schema == "Links":
-        return Links.validate(df)
-    elif schema == "NodeTimeSeries":
-        return NodeTimeSeries.validate(df)
-    else:
+    if schema not in SCHEMAS:
         raise ValueError(f"Unknown schema: {schema}")
+    return SCHEMAS[schema].validate(df)
 
 
 logger = logging.getLogger()
@@ -29,6 +34,7 @@ if __name__ == "__main__":
     model = {
         "nodes": {},
         "techs": {},
+        "node_techs": {},
         "links": {},
         "node_time_series": {}
     }
@@ -38,6 +44,11 @@ if __name__ == "__main__":
         schema = model_file["schema"]
 
         table = pd.read_parquet(file_path)
+        try:
+            validate_schema(table, schema)
+        except Exception as e:
+            logger.warning(f"{file} does not match schema '{schema}': {e}")
+            warnings = True
         model[schema][file] = table
     
     try:
