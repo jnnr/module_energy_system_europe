@@ -32,6 +32,8 @@ curl = ">=8.9.1"
 geopandas = ">=1.2.0"
 pyarrow = ">=26.0.1"
 gregor = "0.1.0.*"
+xarray = ">=2026.9.0"
+netcdf4 = ">=1.7.5"
 
 
 [environments]
