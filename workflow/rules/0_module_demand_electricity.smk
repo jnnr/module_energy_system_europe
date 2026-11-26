@@ -30,6 +30,7 @@ module module_demand_electricity:
 
 use rule * from module_demand_electricity as module_demand_electricity_*
 
+# TODO: drop this and set pathvar
 rule copy_token_entsoe:
     input:
         ".secrets/entsoe.txt"
@@ -55,7 +56,7 @@ rule prepare_demand_electricity:
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
     output:
         "results/prepare/{shape}/demand_electricity_MW.parquet"
-    log: "results/prepare/{shape}/logs/prepare_demand_electricity.log"
+    log: "results/prepare/logs/{shape}/prepare_demand_electricity.log"
     run:
         import pandas as pd
         data = pd.read_parquet(input.data)

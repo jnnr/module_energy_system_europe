@@ -26,7 +26,7 @@ rule aggregate_raster_to_poly:
         polygons="results/module_geo_boundaries/results/{shape}/shapes.parquet",
     output: "results/prepare/{shape}/area_potentials/reference/area_potential_{tech}.parquet"
     conda: "../envs/geo.yaml"
-    log: "results/prepare/{shape}/logs/aggregate_raster_to_poly_{tech}.log"
+    log: "results/prepare/logs/{shape}/aggregate_raster_to_poly_{tech}.log"
     shell: "python workflow/scripts/aggregate_raster_to_poly.py {input.raster} {input.polygons} {output[0]}"
 
 rule prepare_power_potential:
@@ -37,7 +37,7 @@ rule prepare_power_potential:
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
     output:
        "results/prepare/{shape}/power_potentials/power_potential_{tech}.parquet",
-    log: "results/prepare/{shape}/logs/prepare_power_potential_{tech}.log"
+    log: "results/prepare/logs/{shape}/prepare_power_potential_{tech}.log"
     script: "../scripts/prepare_power_potential.py"
 
 rule combine_power_potentials:
@@ -48,5 +48,5 @@ rule combine_power_potentials:
         )
     output:
         "results/prepare/{shape}/power_potentials_combined.parquet",
-    log: "results/prepare/{shape}/logs/combine_power_potentials.log"
+    log: "results/prepare/logs/{shape}/combine_power_potentials.log"
     script: "../scripts/combine_power_potentials.py"
