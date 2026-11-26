@@ -17,7 +17,7 @@ module module_pv_wind:
         tech_specs="resources/user/module_pv_wind/tech_specs/{tech}.yaml",
         layout_raster="results/module_area_potentials/results/{shape}/reference/area_potential_{layout}.tif",
         layout_point="resources/user/module_pv_wind/layouts_point/{layout}.csv",
-        shapes="results/module_geo_boundaries/results/{shape}/shapes.parquet",
+        shapes="results/prepare/{shape}/shapes.parquet",
     config: config[MODULE_NAME]
 
 use rule * from module_pv_wind as module_pv_wind_*

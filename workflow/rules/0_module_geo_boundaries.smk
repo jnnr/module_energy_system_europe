@@ -14,5 +14,6 @@ module module_geo_boundaries:
         logs="results/module_geo_boundaries/logs",
         resources="results/module_geo_boundaries/resources",
         results="results/module_geo_boundaries/results",
+        shapes="results/prepare/{scenario}/shapes.parquet"
 
 use rule * from module_geo_boundaries as module_geo_boundaries_*

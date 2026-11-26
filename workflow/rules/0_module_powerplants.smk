@@ -13,7 +13,7 @@ module module_powerplants:
         logs="results/module_powerplants/logs",
         resources="results/module_powerplants/resources",
         results="results/module_powerplants/results",
-        shapes="results/module_geo_boundaries/results/{shapes}/shapes.parquet",
+        shapes="results/prepare/{shapes}/shapes.parquet",
         proxy_rooftop_pv="results/module_area_potentials/results/{shapes}/reference/area_potential_pv_rooftop.tif",
         wemi="resources/user/wemi.xls",
     config: config[MODULE_NAME]
@@ -24,7 +24,7 @@ rule prepare_powerplants:
     input:
         data="results/module_powerplants/results/{shape}/aggregated/adjusted/{category}.parquet",
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
-        shapes="results/module_geo_boundaries/results/{shape}/shapes.parquet",
+        shapes="results/prepare/{shape}/shapes.parquet",
     output:
         "results/prepare/{shape}/powerplants/powerplants_{category}.parquet"
     log: "results/prepare/logs/{shape}/prepare_powerplants_{category}.log"

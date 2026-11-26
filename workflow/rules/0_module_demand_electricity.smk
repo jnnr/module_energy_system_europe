@@ -24,7 +24,7 @@ module module_demand_electricity:
         logs="results/module_demand_electricity/logs",
         resources="results/module_demand_electricity/resources",
         results="results/module_demand_electricity/results",
-        shapes="results/module_geo_boundaries/results/{shape}/shapes.parquet",
+        shapes="results/prepare/{shape}/shapes.parquet",
         token_entsoe="resources/user/module_demand_electricity/token_entsoe.txt"
     config: config_module_demand_electricity()
 

@@ -13,7 +13,7 @@ module module_area_potentials:
         results="results/module_area_potentials/results",
         resources="results/module_area_potentials/resources",
         logs="results/module_area_potentials/logs",
-        shapes="results/module_geo_boundaries/results/{shape}/shapes.parquet",
+        shapes="results/prepare/{shape}/shapes.parquet",
         wdpa="resources/user/module_area_potentials/WDPA/wdpa.gdb",
     config: config[MODULE_NAME]
 
@@ -23,7 +23,7 @@ use rule * from module_area_potentials as module_area_potentials_*
 rule aggregate_raster_to_poly:
     input:
         raster="results/module_area_potentials/results/{shape}/reference/area_potential_{tech}.tif",
-        polygons="results/module_geo_boundaries/results/{shape}/shapes.parquet",
+        polygons="results/prepare/{shape}/shapes.parquet",
     output: "results/prepare/{shape}/area_potentials/reference/area_potential_{tech}.parquet"
     conda: "../envs/geo.yaml"
     log: "results/prepare/logs/{shape}/aggregate_raster_to_poly_{tech}.log"
@@ -33,7 +33,7 @@ rule prepare_power_potential:
     input:
         area_potential="results/prepare/{shape}/area_potentials/reference/area_potential_{tech}.parquet",
         power_densities="data/prepare/power_densities.csv",
-        shapes="results/module_geo_boundaries/results/{shape}/shapes.parquet",
+        shapes="results/prepare/{shape}/shapes.parquet",
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
     output:
        "results/prepare/{shape}/power_potentials/power_potential_{tech}.parquet",

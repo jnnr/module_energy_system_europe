@@ -1,6 +1,6 @@
 rule dummy_links:
     input:
-        shapes="results/module_geo_boundaries/results/{shapes}/shapes.parquet"
+        shapes="results/prepare/{shapes}/shapes.parquet"
     params:
         map_onshore_to_offshore=True,
     output:

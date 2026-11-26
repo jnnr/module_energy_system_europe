@@ -14,7 +14,7 @@ module module_hydropower:
         logs="results/module_hydropower/logs",
         resources="results/module_hydropower/resources",
         results="results/module_hydropower/results",
-        shapes="results/module_geo_boundaries/results/{shapes}/shapes.parquet",
+        shapes="results/prepare/{shapes}/shapes.parquet",
         powerplants="results/module_powerplants/results/{shapes}/powerplants/adjusted/hydropower.parquet",
     snakefile:
         github(

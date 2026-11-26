@@ -22,7 +22,7 @@ module module_euro_building_heat:
         logs="results/module_euro_building_heat/logs",
         resources="results/module_euro_building_heat/resources",
         results="results/module_euro_building_heat/results",
-        shapes="results/module_geo_boundaries/results/{shapes}/shapes.parquet",
+        shapes="results/prepare/{shapes}/shapes.parquet",
         edh_api="resources/user/module_euro_building_heat/edh_api_key.txt",
     config: config_module_euro_building_heat()
 
