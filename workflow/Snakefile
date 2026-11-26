@@ -44,6 +44,7 @@ include: "rules/0_module_geo_boundaries.smk"
 include: "rules/0_module_hydropower.smk"
 include: "rules/0_module_powerplants.smk"
 include: "rules/0_module_euro_building_heat.smk"
+include: "rules/0_module_pv_wind.smk"
 include: "rules/1_integrate.smk"
 
 # Add additional files to be delivered alongside the workflow here.
