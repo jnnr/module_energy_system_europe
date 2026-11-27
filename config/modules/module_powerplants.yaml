@@ -5,7 +5,7 @@ module_powerplants:
   category:
     bioenergy:
       technology_mapping:
-        "unknown": "bioenergy turbine"
+        "unknown": "bioenergy_turbine"
 
     fossil:
       excluded_ids:
@@ -14,69 +14,69 @@ module_powerplants:
         - GEM_L100000408946-G100000413232
       technology_mapping:
         coal:
-          CFB: "coal turbine"
-          IGCC: "igcc"
-          subcritical: "coal turbine"
-          supercritical: "coal turbine"
-          ultra-supercritical: "coal turbine"
-          unknown: "coal turbine"
+          CFB: "coal_turbine"
+          IGCC: "coal_turbine"
+          subcritical: "coal_turbine"
+          supercritical: "coal_turbine"
+          ultra-supercritical: "coal_turbine"
+          unknown: "coal_turbine"
         oil_gas:
-          AFC: "ccgt"
-          ICCC: "ccgt"
-          IGCC: "igcc"
-          ISCC: "ccgt"
-          combined cycle: "ccgt"
-          gas turbine: "ocgt"
-          internal combustion: "reciprocating engine"
-          steam turbine: "steam turbine"
-          unknown: "ocgt"
+          AFC: "gas_turbine"
+          ICCC: "gas_turbine"
+          IGCC: "gas_turbine"
+          ISCC: "gas_turbine"
+          combined cycle: "gas_turbine"
+          gas turbine: "gas_turbine"
+          internal combustion: "oil_turbine"
+          steam turbine: "steam_turbine"
+          unknown: "gas_turbine"
 
     geothermal:
       technology_mapping:
-        "advanced geothermal systems (AGS)": "high enthalpy geothermal"
-        "binary cycle": "low enthalpy geothermal"
-        "dry steam": "high enthalpy geothermal"
-        "enhanced geothermal systems (EGS)": "high enthalpy geothermal"
-        "flash steam - double": "low enthalpy geothermal"
-        "flash steam - single": "high enthalpy geothermal"
-        "flash steam - triple": "low enthalpy geothermal"
-        "flash steam - unknown": "high enthalpy geothermal"
-        "geopressured geothermal system (GGS)": "high enthalpy geothermal"
-        "unknown": "high enthalpy geothermal"
+        "advanced geothermal systems (AGS)": "geothermal"
+        "binary cycle": "geothermal"
+        "dry steam": "geothermal"
+        "enhanced geothermal systems (EGS)": "geothermal"
+        "flash steam - double": "geothermal"
+        "flash steam - single": "geothermal"
+        "flash steam - triple": "geothermal"
+        "flash steam - unknown": "geothermal"
+        "geopressured geothermal system (GGS)": "geothermal"
+        "unknown": "geothermal"
 
     hydropower:
       technology_mapping:
-        Canal: "run of river"
-        PS: "pumped storage"
-        ROR: "run of river"
-        STO: "reservoir"
-        unknown: "reservoir"
+        Canal: "hydro_run_of_river"
+        PS: "pumped_storage"
+        ROR: "hydro_run_of_river"
+        STO: "hydro_reservoir"
+        unknown: "hydro_reservoir"
 
     nuclear:
       technology_mapping:
-        advanced boiling water reactor: "nuclear reactor"
-        boiling water reactor: "nuclear reactor"
-        fast breeder reactor: "nuclear reactor"
-        fast neutron reactor: "nuclear reactor"
-        gas-cooled reactor: "nuclear reactor"
-        heavy water gas-cooled reactor: "nuclear reactor"
-        heavy water light water reactor: "nuclear reactor"
-        high temperature gas reactor: "nuclear reactor"
-        light water graphite reactor: "nuclear reactor"
-        liquid-metal-cooled fast reactor: "nuclear reactor"
-        microreactor: "nuclear reactor"
-        molten salt reactor: "nuclear reactor"
-        pressurized heavy water reactor: "nuclear reactor"
-        pressurized water reactor: "nuclear reactor"
-        small modular reactor: "smr reactor"
-        steam-generating heavy water reactor: "nuclear reactor"
-        unknown: "nuclear reactor"
+        advanced boiling water reactor: "nuclear_reactor"
+        boiling water reactor: "nuclear_reactor"
+        fast breeder reactor: "nuclear_reactor"
+        fast neutron reactor: "nuclear_reactor"
+        gas-cooled reactor: "nuclear_reactor"
+        heavy water gas-cooled reactor: "nuclear_reactor"
+        heavy water light water reactor: "nuclear_reactor"
+        high temperature gas reactor: "nuclear_reactor"
+        light water graphite reactor: "nuclear_reactor"
+        liquid-metal-cooled fast reactor: "nuclear_reactor"
+        microreactor: "nuclear_reactor"
+        molten salt reactor: "nuclear_reactor"
+        pressurized heavy water reactor: "nuclear_reactor"
+        pressurized water reactor: "nuclear_reactor"
+        small modular reactor: "nuclear_reactor"
+        steam-generating heavy water reactor: "nuclear_reactor"
+        unknown: "nuclear_reactor"
 
     solar:
       technology_mapping:
-        csp: "concentrating solar power"
-        rooftop_pv: "rooftop pv"
-        utility_pv: "utility pv"
+        csp: "csp"
+        rooftop_pv: "pv_rooftop"
+        utility_pv: "pv_open_field"
       dc_ac_ratio:
         # Typical rule of thumb ratio. See https://doi.org/10.1016/j.apenergy.2016.05.134
         utility_pv: 1.25
@@ -84,14 +84,14 @@ module_powerplants:
     wind:
       source: "gem" # options: wemi, gem
       technology_mapping:
-        offshore: "offshore"
-        onshore: "onshore"
+        offshore: "wind_offshore"
+        onshore: "wind_onshore"
 
 
   fuel_mapping:
     "bioenergy: unknown": "biomass"
-    "coal: unknown": "brown coal"
-    "fossil gas: unknown": "natural gas"
+    "coal: unknown": "brown_coal"
+    "fossil gas: unknown": "natural_gas"
 
   imputation:
     location:
@@ -100,143 +100,116 @@ module_powerplants:
       on_overlap: "raise"  # either 'split_capacity', or 'raise'
       on_shape_class_error: "drop"  # either 'drop', 'ignore', or 'raise'
       shape_class:
-        bioenergy turbine: "land"
-        ccgt: "land"
-        coal turbine: "land"
-        concentrating solar power: "land"
-        high enthalpy geothermal: "land"
-        igcc: "land"
-        low enthalpy geothermal: "land"
-        nuclear reactor: "land"
-        ocgt: "land"
-        offshore: "maritime"
-        onshore: "land"
-        pumped storage: "land"
-        reciprocating engine: "land"
-        reservoir: "land"
-        run of river: "land"
-        steam turbine: "land"
-        utility pv: "land"
+        bioenergy_turbine: "land"
+        coal_turbine: "land"
+        csp: "land"
+        gas_turbine: "land"
+        geothermal: "land"
+        hydro_reservoir: "land"
+        hydro_run_of_river: "land"
+        nuclear_reactor: "land"
+        oil_turbine: "land"
+        pumped_storage: "land"
+        steam_turbine: "land"
+        pv_open_field: "land"
+        wind_offshore: "maritime"
+        wind_onshore: "land"
     time:
       scenario: "construction" # Options: historical->construction->pre_construction->announced
       method: capacity_profile
       lifetime_years:
         # General lifetime assumptions. Adjust as needed!
-        bioenergy turbine: 25
-        ccgt: 20
-        coal turbine: 50
-        concentrating solar power: 25
-        high enthalpy geothermal: 30
-        igcc: 25
-        low enthalpy geothermal: 30
-        nuclear reactor: 50
-        ocgt: 20
-        offshore: 25
-        onshore: 25
-        pumped storage: 80
-        reciprocating engine: 20
-        reservoir: 80
-        rooftop pv: 25
-        run of river: 80
-        smr reactor: 50
-        steam turbine: 30
-        utility pv: 25
+        bioenergy_turbine: 25
+        coal_turbine: 50
+        csp: 25
+        gas_turbine: 20
+        geothermal: 30
+        hydro_reservoir: 80
+        hydro_run_of_river: 80
+        nuclear_reactor: 50
+        oil_turbine: 20
+        pumped_storage: 80
+        pv_open_field: 25
+        pv_rooftop: 25
+        steam_turbine: 30
+        wind_offshore: 25
+        wind_onshore: 25
       retirement_delay_years:
         # Assumed extension past reference year.
         # Only applies if a powerplant is still operating past the lifetime_years assumption
-        bioenergy turbine: 5
-        ccgt: 5
-        coal turbine: 5
-        concentrating solar power: 2
-        high enthalpy geothermal: 5
-        igcc: 5
-        low enthalpy geothermal: 5
-        nuclear reactor: 5
-        ocgt: 5
-        offshore: 2
-        onshore: 2
-        pumped storage: 10
-        reciprocating engine: 5
-        reservoir: 10
-        rooftop pv: 5
-        run of river: 10
-        smr reactor: 50
-        steam turbine: 5
-        utility pv: 2
+        bioenergy_turbine: 5
+        coal_turbine: 5
+        csp: 2
+        gas_turbine: 5
+        geothermal: 5
+        hydro_reservoir: 10
+        hydro_run_of_river: 10
+        nuclear_reactor: 5
+        oil_turbine: 5
+        pumped_storage: 10
+        pv_open_field: 2
+        pv_rooftop: 5
+        steam_turbine: 5
+        wind_offshore: 2
+        wind_onshore: 2
       planned_commissioning_year_windows:
-        bioenergy turbine:
+        bioenergy_turbine:
           construction: [1, 3]
           pre-construction: [2, 5]
           announced: [4, 8]
-        ccgt:
+        coal_turbine:
           construction: [1, 3]
           pre-construction: [2, 5]
           announced: [4, 8]
-        coal turbine:
-          construction: [1, 3]
-          pre-construction: [2, 5]
-          announced: [4, 8]
-        concentrating solar power:
+        csp:
           construction: [1, 4]
           pre-construction: [3, 7]
           announced: [5, 10]
-        high enthalpy geothermal:
+        gas_turbine:
+          construction: [1, 3]
+          pre-construction: [2, 5]
+          announced: [4, 8]
+        geothermal:
           construction: [2, 5]
           pre-construction: [3, 7]
           announced: [5, 10]
-        igcc:
-          construction: [2, 5]
-          pre-construction: [4, 8]
-          announced: [6, 12]
-        low enthalpy geothermal:
-          construction: [1, 4]
-          pre-construction: [3, 6]
-          announced: [4, 9]
-        nuclear reactor:
-          construction: [3, 7]
-          pre-construction: [5, 13]
-          announced: [8, 18]
-        ocgt:
-          construction: [1, 3]
-          pre-construction: [2, 5]
-          announced: [4, 8]
-        offshore:
-          construction: [2, 5]
-          pre-construction: [3, 8]
-          announced: [5, 12]
-        onshore:
-          construction: [1, 3]
-          pre-construction: [2, 6]
-          announced: [3, 10]
-        pumped storage:
+        hydro_reservoir:
           construction: [3, 8]
           pre-construction: [5, 12]
           announced: [8, 18]
-        reciprocating engine:
-          construction: [1, 3]
-          pre-construction: [2, 5]
-          announced: [4, 8]
-        reservoir:
-          construction: [3, 8]
-          pre-construction: [5, 12]
-          announced: [8, 18]
-        rooftop pv:
-          construction: [1, 2]
-          pre-construction: [2, 3]
-          announced: [3, 5]
-        run of river:
+        hydro_run_of_river:
           construction: [2, 6]
           pre-construction: [4, 10]
           announced: [6, 15]
-        smr reactor:
-          construction: [2, 6]
-          pre-construction: [4, 10]
-          announced: [7, 15]
-        steam turbine:
+        nuclear_reactor:
+          construction: [3, 7]
+          pre-construction: [5, 13]
+          announced: [8, 18]
+        oil_turbine:
           construction: [1, 3]
           pre-construction: [2, 5]
           announced: [4, 8]
-        utility pv:
+        pumped_storage:
+          construction: [3, 8]
+          pre-construction: [5, 12]
+          announced: [8, 18]
+        pv_open_field:
           construction: [1, 3]
           pre-construction: [2, 5]
           announced: [3, 8]
+        pv_rooftop:
+          construction: [1, 2]
+          pre-construction: [2, 3]
+          announced: [3, 5]
+        steam_turbine:
+          construction: [1, 3]
+          pre-construction: [2, 5]
+          announced: [4, 8]
+        wind_offshore:
+          construction: [2, 5]
+          pre-construction: [3, 8]
+          announced: [5, 12]
+        wind_onshore:
+          construction: [1, 3]
+          pre-construction: [2, 6]
+          announced: [3, 10]

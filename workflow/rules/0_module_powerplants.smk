@@ -36,10 +36,9 @@ rule combine_powerplants:
     input:
         categories=expand(
             "results/prepare/{{shape}}/powerplants/powerplants_{category}.parquet",
-            category=["bioenergy", "fossil", "geothermal", "hydropower", "nuclear", "wind"]
+            category=["bioenergy", "fossil", "geothermal", "hydropower", "nuclear", "solar", "wind"]
         ),
     output:
         "results/prepare/{shape}/powerplants_combined.parquet"
     log: "results/prepare/logs/{shape}/combine_powerplants.log"
     script: "../scripts/combine_powerplants.py"
-

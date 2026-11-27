@@ -53,6 +53,7 @@ powerplants:
 # shape_class (land / maritime) is workflow-internal: it is used to filter
 # node-level tech data by the shape class and is not part of the model files.
 techs:
+  # renewables
   wind_onshore:
     shape_class: land
   wind_offshore:
@@ -61,9 +62,33 @@ techs:
     shape_class: land
   pv_rooftop:
     shape_class: land
-  gas_pp:
+  csp:
     shape_class: land
+  # thermal
+  gas_turbine:
+    shape_class: land
+  oil_turbine:
+    shape_class: land
+  steam_turbine:
+    shape_class: land
+  coal_turbine:
+    shape_class: land
+  bioenergy_turbine:
+    shape_class: land
+  geothermal:
+    shape_class: land
+  nuclear_reactor:
+    shape_class: land
+  # hydro
+  hydro_run_of_river:
+    shape_class: land
+  hydro_reservoir:
+    shape_class: land
+  pumped_storage:
+    shape_class: land
+  # storage
   battery_storage:
     shape_class: land
+  # demand
   demand_electricity:
     shape_class: land
