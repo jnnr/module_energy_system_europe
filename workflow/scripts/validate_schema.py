@@ -37,7 +37,7 @@ if __name__ == "__main__":
         "node_time_series": {}
     }
 
-    for file, model_file in snakemake.config["model_files"].items():
+    for file, model_file in snakemake.params.model_files.items():
         file_path = Path(snakemake.params.base_path) / file
         schema = model_file["schema"]
 

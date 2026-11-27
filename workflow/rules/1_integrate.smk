@@ -12,6 +12,9 @@ rule prepare_techs:
     output:
         techs="results/prepare/{shape}/techs.parquet",
         shapes_techs="results/prepare/{shape}/shapes_techs.parquet",
+    params:
+        # as a param, so that changes to the techs config trigger a rerun
+        techs=config["techs"],
     log: "results/prepare/logs/{shape}/prepare_techs.log"
     script: "../scripts/prepare_techs.py"
 
@@ -33,7 +36,8 @@ rule validate_schema:
     input:
         files=input_validate_schema
     params:
-        base_path="results/prepare/{shape}"
+        base_path="results/prepare/{shape}",
+        model_files=config["model_files"],
     log: "results/prepare/logs/{shape}/validate_schema.log"
     output: "results/prepare/{shape}/validated.txt"
     script: "../scripts/validate_schema.py"
@@ -44,6 +48,7 @@ rule apply_scaling:
     input: "results/prepare/{shape}/{model_file}"
     params:
         scaling=lambda wildcards: get_param("scaling", wildcards),
+        scaling_factors=config["scaling_factors"],
         zero_tol=lambda wildcards: get_param("zero_tol", wildcards)
     wildcard_constraints:
         model_file="|".join(re.escape(file) for file in scaled_files)

@@ -25,6 +25,8 @@ rule prepare_powerplants:
         data="results/module_powerplants/results/{shape}/aggregated/adjusted/{category}.parquet",
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
         shapes_techs="results/prepare/{shape}/shapes_techs.parquet",
+    params:
+        rename_columns=config["powerplants"]["rename_columns"],
     output:
         "results/prepare/{shape}/powerplants/powerplants_{category}.parquet"
     log: "results/prepare/logs/{shape}/prepare_powerplants_{category}.log"

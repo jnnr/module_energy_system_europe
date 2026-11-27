@@ -36,6 +36,6 @@ if __name__ == "__main__":
         df=pd.read_parquet(snakemake.input.data),
         shapes_techs=pd.read_parquet(snakemake.input.shapes_techs),
         map_shapes_to_nodes=pd.read_parquet(snakemake.input.map_shapes_to_nodes),
-        rename_columns=snakemake.config["powerplants"]["rename_columns"],
+        rename_columns=snakemake.params.rename_columns,
         destination=snakemake.output[0],
     )
