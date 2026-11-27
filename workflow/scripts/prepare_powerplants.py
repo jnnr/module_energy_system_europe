@@ -8,7 +8,9 @@ logger = logging.getLogger(__name__)
 
 
 def techs_by_shape_class(techs: dict, shape_class: str) -> list[str]:
-    return [tech for tech, settings in techs.items() if shape_class in settings["shape_class"]]
+    def _as_list(value):
+        return [value] if isinstance(value, str) else list(value)
+    return [tech for tech, settings in techs.items() if shape_class in _as_list(settings["shape_class"])]
 
 
 class ShapeTechMatcher:

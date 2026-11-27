@@ -1,7 +1,7 @@
 import pandas as pd
 from pandera.pandas import DataFrameModel, Field, dataframe_check
 from pandera.typing import DataFrame, Series, Index
-from typing import Dict, Optional
+from typing import Dict
 import re
 
 import pydantic
@@ -42,20 +42,19 @@ class Links(DataFrameModel):
         return df.apply(match_row, axis=1)
 
 
-class Techs(DataFrameModel):
-    """
-    Schema for model technologies.
-    """
-    techs: Series[str] = Field(unique=True)
-
-
 class NodeTechs(DataFrameModel):
     """
-    Schema for technology data defined on nodes.
+    Schema for tables with one row per (nodes, techs) pair.
+
+    Used both for the file defining which techs are available at which node
+    (config schema 'techs') and for data defined on these pairs
+    (config schema 'node_techs'). Further columns hold the values.
     """
     nodes: Series[str] = Field()
     techs: Series[str] = Field()
-    carriers: Optional[Series[str]] = Field(nullable=True)
+
+    class Config:
+        unique = ["nodes", "techs"]
 
 
 class NodeTimeSeries(DataFrameModel):
@@ -70,8 +69,8 @@ class ConsistentModel(pydantic.BaseModel):
     """
     """
     nodes: Dict[str, DataFrame[Nodes]] = {}
-    techs: Dict[str, DataFrame[Techs]] = {}
-    node_techs: Dict[str, DataFrame[NodeTechs]] = {}
+    techs: Dict[str, DataFrame[NodeTechs]] = {}  # defines available (nodes, techs) pairs
+    node_techs: Dict[str, DataFrame[NodeTechs]] = {}  # data on these pairs
     links: Dict[str, DataFrame[Links]] = {}
     node_time_series: Dict[str, DataFrame[NodeTimeSeries]] = {}
     
@@ -82,21 +81,21 @@ class ConsistentModel(pydantic.BaseModel):
         for node_df in self.nodes.values():
             defined_nodes.update(node_df["nodes"].unique())
 
-        # Links are techs, too, and are defined by the links files themselves.
-        defined_techs = set()
+        defined_node_techs = set()
         for tech_df in self.techs.values():
-            defined_techs.update(tech_df["techs"].unique())
-        for link_df in self.links.values():
-            defined_techs.update(link_df["techs"].unique())
+            undefined_nodes = set(tech_df["nodes"]) - defined_nodes
+            if undefined_nodes:
+                raise ValueError(f"Techs contain undefined nodes: {undefined_nodes}")
+            defined_node_techs.update(zip(tech_df["nodes"], tech_df["techs"]))
 
         for node_tech_df in self.node_techs.values():
             undefined_nodes = set(node_tech_df["nodes"]) - defined_nodes
             if undefined_nodes:
                 raise ValueError(f"Node techs contain undefined nodes: {undefined_nodes}")
 
-            undefined_techs = set(node_tech_df["techs"]) - defined_techs
-            if undefined_techs:
-                raise ValueError(f"Node techs contain undefined techs: {undefined_techs}")
+            undefined_pairs = set(zip(node_tech_df["nodes"], node_tech_df["techs"])) - defined_node_techs
+            if undefined_pairs:
+                raise ValueError(f"Node techs contain (nodes, techs) pairs not defined in techs: {sorted(undefined_pairs)}")
 
         for link_df in self.links.values():
             undefined_link_from = set(link_df["link_from"]) - defined_nodes

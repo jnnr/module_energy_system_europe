@@ -3,7 +3,7 @@ import logging
 
 import pandas as pd
 
-from _schemas import Nodes, Techs, NodeTechs, Links, NodeTimeSeries, ConsistentModel
+from _schemas import Nodes, NodeTechs, Links, NodeTimeSeries, ConsistentModel
 
 
 logger = logging.getLogger(__name__)
@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 SCHEMAS = {
     "nodes": Nodes,
-    "techs": Techs,
+    "techs": NodeTechs,
     "node_techs": NodeTechs,
     "links": Links,
     "node_time_series": NodeTimeSeries,

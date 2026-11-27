@@ -5,8 +5,13 @@ model_files = list(config["model_files"].keys())
 scaled_files = [key for key, value in config["model_files"].items() if "scaling" in value]
 
 rule prepare_techs:
-    message: "Write the technologies defined in the config to a model file."
-    output: "results/prepare/{shape}/techs.parquet"
+    message: "Construct the techs available at each node for {wildcards.shape}."
+    input:
+        shapes="results/prepare/{shape}/shapes.parquet",
+        map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
+    output:
+        techs="results/prepare/{shape}/techs.parquet",
+        shapes_techs="results/prepare/{shape}/shapes_techs.parquet",
     log: "results/prepare/logs/{shape}/prepare_techs.log"
     script: "../scripts/prepare_techs.py"
 
