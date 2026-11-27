@@ -30,6 +30,11 @@ SHAPES = [
     "BGR_NUTS2",
 ]
 
+# avoid snakemake inferring wildcards containing a '/'
+wildcard_constraints:
+    shape="[^/]+",
+    shapes="[^/]+",
+
 # Add all your includes here.
 # include: "rules/0_grid_builder.smk"
 include: "rules/0_module_area_potentials.smk"
