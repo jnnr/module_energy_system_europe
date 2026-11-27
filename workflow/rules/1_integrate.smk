@@ -48,7 +48,7 @@ rule apply_scaling:
     input: "results/prepare/{shape}/{model_file}"
     params:
         scaling=lambda wildcards: get_param("scaling", wildcards),
-        scaling_factors=config["scaling_factors"],
+        scaling_factors=config["scaling-factors"],
         zero_tol=lambda wildcards: get_param("zero_tol", wildcards)
     wildcard_constraints:
         model_file="|".join(re.escape(file) for file in scaled_files)
