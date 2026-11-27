@@ -25,7 +25,7 @@ def validate_schema(df, schema):
 
 
 if __name__ == "__main__":
-    logging.basicConfig(filename=snakemake.log[0], level=logging.INFO)
+    logging.basicConfig(filename=snakemake.log[0], filemode="w", level=logging.INFO)
 
     validation_errors = None
 

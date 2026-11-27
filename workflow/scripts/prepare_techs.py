@@ -46,8 +46,7 @@ def map_shapes_techs_to_nodes(shapes_techs: pd.DataFrame, map_shapes_to_nodes: p
 
 
 if __name__ == "__main__":
-    logging.basicConfig(filename=snakemake.log[0], level=logging.INFO)
-    techs_config = snakemake.config["techs"]
+    logging.basicConfig(filename=snakemake.log[0], filemode="w", level=logging.INFO)
 
     shapes = gpd.read_parquet(snakemake.input.shapes)
     map_shapes_to_nodes = pd.read_parquet(snakemake.input.map_shapes_to_nodes)

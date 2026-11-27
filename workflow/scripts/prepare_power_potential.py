@@ -67,7 +67,7 @@ def main(
 
 
 if __name__ == "__main__":
-    logging.basicConfig(filename=snakemake.log[0], level=logging.INFO)
+    logging.basicConfig(filename=snakemake.log[0], filemode="w", level=logging.INFO)
     main(
         path_area_potential=snakemake.input.area_potential,
         path_power_densities=snakemake.input.power_densities,
