@@ -1,3 +1,6 @@
+import re
+
+
 model_files = list(config["model_files"].keys())
 scaled_files = [key for key, value in config["model_files"].items() if "scaling" in value]
 
@@ -38,7 +41,7 @@ rule apply_scaling:
         scaling=lambda wildcards: get_param("scaling", wildcards),
         zero_tol=lambda wildcards: get_param("zero_tol", wildcards)
     wildcard_constraints:
-        shape="|".join(scaled_files)
+        model_file="|".join(re.escape(file) for file in scaled_files)
     output: "results/prepare/{shape}/scaled/{model_file}"
     script: "../scripts/apply_scaling_factors.py"
 
