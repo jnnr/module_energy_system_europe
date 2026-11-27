@@ -54,7 +54,7 @@ def get_primary_shapes_of_nodes(shapes, map_shapes_to_nodes):
     return primary_shapes
 
 
-def construct_techs_and_links(
+def construct_links(
     shapes, map_shapes_to_nodes, sea_connections
 ):
     """Link all those locations that are neighbours."""
@@ -80,6 +80,12 @@ def construct_techs_and_links(
     links["techs"] = links.apply(lambda x: f"{x['link_from']}_to_{x['link_to']}", axis=1)
     links.loc[:, "distance"] = links.to_crs("EPSG:3035").geometry.length
     links["flow_cap_min"] = 0
+
+    PRIMARY_COLUMNS = ["techs", "link_from", "link_to", "distance"]
+    link_columns = links.columns
+    link_columns = [col for col in link_columns if col not in PRIMARY_COLUMNS]
+    link_columns = [*PRIMARY_COLUMNS, *link_columns]
+    links = links[link_columns]
 
     return links
 
@@ -139,7 +145,7 @@ def main(
     nodes_geo.to_parquet(output_nodes_geo)
     nodes_geo.to_parquet(output_nodes)
 
-    links_geo = construct_techs_and_links(
+    links_geo = construct_links(
         shapes=shapes,
         map_shapes_to_nodes=map_shapes_to_nodes,
         sea_connections=[],
