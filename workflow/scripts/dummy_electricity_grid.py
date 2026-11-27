@@ -128,9 +128,7 @@ def _neighbours(region_geometry, region_index, regions):
 def main(
     input_shapes,
     output_nodes,
-    output_nodes_geo,
     output_links,
-    output_links_geo,
     output_map_shapes_to_nodes,
 ):
     shapes = gpd.read_parquet(input_shapes)
@@ -138,28 +136,24 @@ def main(
     map_shapes_to_nodes = construct_map_shapes_to_nodes(shapes)
     map_shapes_to_nodes.to_parquet(output_map_shapes_to_nodes)
 
-    nodes_geo = construct_nodes(
+    nodes = construct_nodes(
         shapes=shapes,
         map_shapes_to_nodes=map_shapes_to_nodes,
     )
-    nodes_geo.to_parquet(output_nodes_geo)
-    nodes_geo.to_parquet(output_nodes)
+    nodes.to_parquet(output_nodes)
 
-    links_geo = construct_links(
+    links = construct_links(
         shapes=shapes,
         map_shapes_to_nodes=map_shapes_to_nodes,
         sea_connections=[],
     )
-    links_geo.to_parquet(output_links_geo)
-    links_geo.to_parquet(output_links)
+    links.to_parquet(output_links)
 
 
 if __name__ == "__main__":
     main(
         input_shapes=snakemake.input.shapes,
         output_nodes=snakemake.output.nodes,
-        output_nodes_geo=snakemake.output.nodes_geo,
         output_links=snakemake.output.links,
-        output_links_geo=snakemake.output.links_geo,
         output_map_shapes_to_nodes=snakemake.output.map_shapes_to_nodes,
     )

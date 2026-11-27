@@ -5,9 +5,7 @@ rule dummy_links:
         map_onshore_to_offshore=True,
     output:
         nodes="results/prepare/{shapes}/nodes.parquet",
-        nodes_geo="results/prepare/{shapes}/nodes_geometries.parquet",
         links="results/prepare/{shapes}/links.parquet",
-        links_geo="results/prepare/{shapes}/links_geometries.parquet",
         map_shapes_to_nodes="results/prepare/{shapes}/map_shapes_to_nodes.parquet",
     log: "results/prepare/{shapes}/logs/dummy_links.log"
     conda:
