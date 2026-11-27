@@ -33,7 +33,7 @@ rule prepare_power_potential:
     input:
         area_potential="results/prepare/{shape}/area_potentials/reference/area_potential_{tech}.parquet",
         power_densities="data/prepare/power_densities.csv",
-        shapes="results/prepare/{shape}/shapes.parquet",
+        shapes_techs="results/prepare/{shape}/shapes_techs.parquet",
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
     output:
        "results/prepare/{shape}/power_potentials/power_potential_{tech}.parquet",

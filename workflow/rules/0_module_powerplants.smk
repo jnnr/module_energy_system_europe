@@ -24,7 +24,7 @@ rule prepare_powerplants:
     input:
         data="results/module_powerplants/results/{shape}/aggregated/adjusted/{category}.parquet",
         map_shapes_to_nodes="results/prepare/{shape}/map_shapes_to_nodes.parquet",
-        shapes="results/prepare/{shape}/shapes.parquet",
+        shapes_techs="results/prepare/{shape}/shapes_techs.parquet",
     output:
         "results/prepare/{shape}/powerplants/powerplants_{category}.parquet"
     log: "results/prepare/logs/{shape}/prepare_powerplants_{category}.log"
