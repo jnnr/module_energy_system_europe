@@ -24,12 +24,10 @@ def validate_schema(df, schema):
     return SCHEMAS[schema].validate(df)
 
 
-logger = logging.getLogger()
-
-
 if __name__ == "__main__":
+    logging.basicConfig(filename=snakemake.log[0], level=logging.INFO)
 
-    warnings = False
+    validation_errors = None
 
     model = {
         "nodes": {},
@@ -46,6 +44,8 @@ if __name__ == "__main__":
         table = pd.read_parquet(file_path)
         try:
             validate_schema(table, schema)
+            logger.info(f"Validated {file} matching schema '{schema}'")
+
         except Exception as e:
             logger.warning(f"{file} does not match schema '{schema}': {e}")
             warnings = True
@@ -58,6 +58,6 @@ if __name__ == "__main__":
         logger.warning(e)
         warnings = True
 
-    if not warnings:
+    if not validation_errors:
         with open(snakemake.output[0], "w") as f:
             f.write("All files are valid under the given config.")
