@@ -22,6 +22,6 @@ if __name__ == "__main__":
         print(f"Scaling {col} by factor {factor}")
         df[col] *= factor
         if zero_tol is not None:
-            df[col] = df[col].where(df[col] >= zero_tol, 0.0)
+            df[col] = df[col].where(df[col].abs() >= zero_tol, 0.0)
 
     df.to_parquet(str(snakemake.output))
