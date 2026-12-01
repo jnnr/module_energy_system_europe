@@ -2,6 +2,59 @@ MODULE_NAME = "module_powerplants"
 configfile: MODULE_CONFIG_DIR / f"{MODULE_NAME}.yaml"
 
 
+def check_powerplants_techs(module_config: dict, techs: dict) -> None:
+    """Check that the techs produced by module_powerplants are consistent with the global techs.
+
+    - every technology_mapping value is a global tech,
+    - forced shape classes only refer to mapped techs and agree with the shape_class of the global techs.
+
+    module_powerplants currently does not check imputation.location.shape_class. Unknown keys are silently ignored.
+    """
+    def _values(mapping):
+        for value in mapping.values():
+            if isinstance(value, dict):
+                yield from _values(value)
+            else:
+                yield value
+
+    def _as_list(value):
+        return [value] if isinstance(value, str) else list(value)
+
+    # match technology_mapping with global techs
+    mapped = set()
+    for category in module_config["category"].values():
+        mapped |= set(_values(category["technology_mapping"]))
+
+    errors = []
+    undefined = mapped - set(techs)
+    if undefined:
+        errors.append(f"technology_mapping values are not defined in the global techs: {sorted(undefined)}")
+
+    # match imputation.location.shape_class keys with module-own mapping
+    # TODO: this can be dropped as soon as module_powerplants has this check.
+    shape_class = module_config["imputation"]["location"].get("shape_class") or {}
+    unknown = set(shape_class) - mapped
+    if unknown:
+        errors.append(f"imputation.location.shape_class has keys that are not mapped techs: {sorted(unknown)}")
+    
+    # match imputation.location.shape_class values with global techs
+    mismatched = {
+        tech: (cls, techs[tech]["shape_class"])
+        for tech, cls in shape_class.items()
+        if tech in techs and cls not in _as_list(techs[tech]["shape_class"])
+    }
+    if mismatched:
+        errors.append(f"imputation.location.shape_class disagrees with global techs (module, global): {mismatched}")
+
+    if errors:
+        raise ValueError(
+            f"Config of {MODULE_NAME} is inconsistent with the global techs:\n  - " + "\n  - ".join(errors)
+        )
+
+
+check_powerplants_techs(config[MODULE_NAME], config["techs"])
+
+
 module module_powerplants:
     snakefile:
         github(
