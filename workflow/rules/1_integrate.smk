@@ -49,18 +49,18 @@ rule apply_scaling:
     params:
         scaling=lambda wildcards: get_param("scaling", wildcards),
         scaling_factors=config["scaling-factors"],
-        zero_tol=lambda wildcards: get_param("zero_tol", wildcards)
+        zero_tol=lambda wildcards: get_param("zero_tol", wildcards, default=config["zero_tol"])
     wildcard_constraints:
         model_file="|".join(re.escape(file) for file in scaled_files)
     output: "results/prepare/{shape}/scaled/{model_file}"
     script: "../scripts/apply_scaling_factors.py"
 
 
-def get_param(param, wildcards):
+def get_param(param, wildcards, default=None):
     if wildcards.model_file not in config["model_files"]:
         raise ValueError(f"Model file '{wildcards.model_file}' is not described in config.")
 
-    return config["model_files"][wildcards.model_file].get(param, None)
+    return config["model_files"][wildcards.model_file].get(param, default)
 
 
 rule prepare_packages:
