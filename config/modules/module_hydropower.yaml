@@ -5,8 +5,8 @@ module_hydropower:
     end: # empty, set by the global config
   powerplants:
     technology_mapping:
-      run_of_river: "run of river"
-      reservoir: "reservoir"
+      run_of_river: "hydro_run_of_river"
+      reservoir: "hydro_reservoir"
     basin_adjustment:
       buffer_radius: 1000  # epsg:3857 is in meters
       max_outside: 50
