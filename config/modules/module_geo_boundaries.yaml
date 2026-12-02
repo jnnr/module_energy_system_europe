@@ -555,3 +555,24 @@ module_geo_boundaries:
           source: "nuts"
           resolution: "01M"
           year: 2024
+
+    ESP_PRT_NUTS3:
+      countries:
+        "ESP":
+          subtype: "3"
+          source: "nuts"
+          resolution: "01M"
+          year: 2024
+        "PRT":
+          subtype: "3"
+          source: "nuts"
+          resolution: 03M
+          year: 2024
+
+    BGR_NUTS3:
+      countries:
+        "BGR":
+          subtype: "3"
+          source: "nuts"
+          resolution: "01M"
+          year: 2024
